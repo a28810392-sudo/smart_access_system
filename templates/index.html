@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Access｜智慧門禁管理系統</title>
+
+    <link rel="stylesheet"
+          href="/static/style.css">
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="logo">SA</div>
+        <h2>Smart Access</h2>
+        <p>智慧門禁管理系統</p>
+    </div>
+
+    <nav>
+        <a href="#overview">系統總覽</a>
+        <a href="#monitor">即時監測</a>
+        <a href="#users">使用者管理</a>
+        <a href="#logs">門禁紀錄</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        RFID Access Control<br>
+        ESP32 × Flask × MySQL
+    </div>
+
+</aside>
+
+<main>
+
+    <header>
+        <div>
+            <p class="subtitle">ACCESS CONTROL SYSTEM</p>
+            <h1>智慧門禁管理系統</h1>
+        </div>
+
+        <span class="online" id="connection">
+            連線檢查中
+        </span>
+    </header>
+
+    <section id="overview">
+
+        <h2>系統總覽</h2>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <p>今日感應次數</p>
+                <h1 id="total">0</h1>
+                <small>Total Access</small>
+            </div>
+
+            <div class="stat-card">
+                <p>允許通行</p>
+                <h1 class="green" id="allowed">0</h1>
+                <small>Access Granted</small>
+            </div>
+
+            <div class="stat-card">
+                <p>拒絕通行</p>
+                <h1 class="red" id="denied">0</h1>
+                <small>Access Denied</small>
+            </div>
+
+            <div class="stat-card">
+                <p>註冊卡片</p>
+                <h1 id="userCount">0</h1>
+                <small>Registered Cards</small>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="monitor" class="panel">
+
+        <h2>即時門禁監測</h2>
+
+        <div class="monitor-grid">
+
+            <div class="latest">
+
+                <p>最新感應卡片</p>
+                <h2 id="latestUID">--</h2>
+
+                <p id="latestName">等待感應</p>
+
+                <span id="latestResult" class="badge">
+                    待機
+                </span>
+
+                <p id="latestTime">--</p>
+
+            </div>
+
+            <div class="analysis">
+
+                <h3>今日通行比例</h3>
+
+                <div class="donut" id="donut">
+                    <div class="donut-center">
+                        <strong id="rate">0%</strong>
+                        <small>通行成功率</small>
+                    </div>
+                </div>
+
+                <p>允許通行 ／ 拒絕通行</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="users" class="panel">
+
+        <div class="section-header">
+            <h2>使用者管理</h2>
+        </div>
+
+        <form id="userForm">
+
+            <input id="uid"
+                   placeholder="RFID UID"
+                   required>
+
+            <input id="name"
+                   placeholder="使用者姓名"
+                   required>
+
+            <select id="status">
+                <option value="allowed">白名單</option>
+                <option value="blocked">黑名單</option>
+            </select>
+
+            <button type="submit">＋ 新增使用者</button>
+
+        </form>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>編號</th>
+                        <th>卡片 UID</th>
+                        <th>使用者</th>
+                        <th>通行權限</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="userTable"></tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <section id="logs" class="panel">
+
+        <div class="section-header">
+
+            <h2>歷史門禁紀錄</h2>
+
+            <div class="filters">
+
+                <input id="search"
+                       placeholder="搜尋 UID 或姓名">
+
+                <select id="filter">
+                    <option value="all">全部紀錄</option>
+                    <option value="allowed">允許通行</option>
+                    <option value="denied">拒絕通行</option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="table-wrap">
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>編號</th>
+                        <th>感應時間</th>
+                        <th>卡片 UID</th>
+                        <th>使用者</th>
+                        <th>驗證結果</th>
+                        <th>原因</th>
+                    </tr>
+                </thead>
+
+                <tbody id="logTable"></tbody>
+
+            </table>
+        </div>
+
+    </section>
+
+    <footer>
+        Smart Access System · RFID Access Management
+    </footer>
+
+</main>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
